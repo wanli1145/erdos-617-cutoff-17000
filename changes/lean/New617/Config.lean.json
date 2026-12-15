@@ -1,0 +1,67 @@
+[
+  {
+    "insert": [
+      "abbrev eps : ℝ := 1/17000\n"
+    ],
+    "start": 9,
+    "stop": 10
+  },
+  {
+    "insert": [
+      "  cr : s.B*(1-paid) ≤ s.R ∨ s.M*A ≤ a*s.R\n",
+      "  cr' : s.B*(1-paid)+(s.h-s.B)*A ≤ s.R ∨ s.M*A ≤ a*s.R\n"
+    ],
+    "start": 60,
+    "stop": 62
+  },
+  {
+    "insert": [
+      "  Epaid : ℝ\n",
+      "  Fpaid : ℝ\n"
+    ],
+    "start": 105,
+    "stop": 105
+  },
+  {
+    "insert": [
+      "  ncap : N ≤ 17000\n"
+    ],
+    "start": 109,
+    "stop": 110
+  },
+  {
+    "insert": [
+      "  g0 : β+η^2+2*η*a+eps*K*(K+1) ≤ 2*G ∨ U+a*η+eps*(K+x) ≤ G\n"
+    ],
+    "start": 184,
+    "stop": 185
+  },
+  {
+    "insert": [
+      "  l1 : OneTest C1 W single.M θ (1-γ-(V+a*P)+η-single.D) (1-γ-(V+a*P)) V θ\n",
+      "  l1small : OneTest C1 W single.M θ (1-γ-σ+η-single.D) (1-γ-σ) V (V+a*P)\n"
+    ],
+    "start": 205,
+    "stop": 206
+  },
+  {
+    "insert": [
+      "  tfinal : C2/E2 +\n"
+    ],
+    "start": 210,
+    "stop": 211
+  },
+  {
+    "insert": [
+      "  fpaid0 : Fpaid ≤ 1-a-2*lam\n",
+      "  fpaid1 : Fpaid ≤ 1-a-σ+θ-ξ-lam\n",
+      "  epaidp : 0 < Epaid\n",
+      "  epaid0 : Epaid ≤ 1-2*σ-2*eps\n",
+      "  epaid1 : Epaid ≤ Fpaid\n",
+      "  tpaid : C2/Epaid+two.M*(σ-θ) +\n",
+      "    (1-2*(σ+γ)+2*η-two.D)*g/Fpaid^2 < 1-2*(σ+γ)+2*η-two.D\n"
+    ],
+    "start": 212,
+    "stop": 212
+  }
+]

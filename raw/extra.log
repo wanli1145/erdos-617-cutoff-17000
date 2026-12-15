@@ -1,0 +1,13 @@
+digest a1585622f9902cbfc1b709db712fd1e03e0dfe99770defad533cb611ae2a3c37
+run nanoda_bin
+PASS nanoda_bin
+run con-leche
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 54193 declarations (--verified)
+PASS con-leche
+run con-ron
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 54193 declarations (--verified)
+PASS con-ron

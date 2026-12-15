@@ -1,0 +1,68 @@
+[
+  {
+    "insert": [
+      "namespace Balanced17000\n"
+    ],
+    "start": 10,
+    "stop": 11
+  },
+  {
+    "insert": [
+      "/-- Every coloring at or above 17,000 omits a color on an (r+1)-set.\n"
+    ],
+    "start": 12,
+    "stop": 13
+  },
+  {
+    "insert": [
+      "theorem missing {V : Type*} [Fintype V] {r : ℕ} (hr : 17000 ≤ r)\n"
+    ],
+    "start": 14,
+    "stop": 15
+  },
+  {
+    "insert": [
+      "  have low : (17000:ℝ) ≤ r := by exact_mod_cast hr\n"
+    ],
+    "start": 22,
+    "stop": 23
+  },
+  {
+    "insert": [
+      "theorem colors (r : ℕ) (hr : 17000 ≤ r)\n"
+    ],
+    "start": 45,
+    "stop": 46
+  },
+  {
+    "insert": [
+      "/-- The least *uniform* threshold in C101a exists and is at most 17,000. -/\n"
+    ],
+    "start": 63,
+    "stop": 64
+  },
+  {
+    "insert": [
+      "    R ≤ 17000 := by\n"
+    ],
+    "start": 70,
+    "stop": 71
+  },
+  {
+    "insert": [
+      "  have ok : 17000 ∈ A := ⟨by decide,colors⟩\n"
+    ],
+    "start": 72,
+    "stop": 73
+  },
+  {
+    "insert": [
+      "#print axioms Balanced17000.missing\n",
+      "#print axioms Balanced17000.colors\n",
+      "#print axioms Balanced17000.cutoff\n",
+      "end Balanced17000\n"
+    ],
+    "start": 77,
+    "stop": 81
+  }
+]

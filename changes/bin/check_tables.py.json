@@ -1,0 +1,315 @@
+[
+  {
+    "insert": [
+      "\"\"\"Exact table check adapted from Rob Sneiderman's cutoff-20000/check_tables.py.\n",
+      "\n",
+      "Check the printed rank path, affine loads, contraction and endpoint inequalities.\n",
+      "This checker imports no generator, optimizer, or Lean output. The final decimals\n",
+      "are for orientation only. All decisions and reported exact ratios use Fraction.\n"
+    ],
+    "start": 0,
+    "stop": 1
+  },
+  {
+    "insert": [
+      "from collections import defaultdict\n"
+    ],
+    "start": 7,
+    "stop": 7
+  },
+  {
+    "insert": [
+      "\n",
+      "\n",
+      "def rounded_down(actual, bound, label):\n",
+      "    assert actual*10**12 % 1 == 0 and 0<=bound-actual<F(1,10**12), (label, actual, bound)\n",
+      "\n",
+      "\n",
+      "def ceil_grid(value):\n",
+      "    return F(-((-value*10**12)//1),10**12)\n"
+    ],
+    "start": 18,
+    "stop": 18
+  },
+  {
+    "insert": [
+      "    assert b*m<=B*m+h*a and R>=min(B*(1-paid)+max(0,h-B)*A,cap*A/a)\n"
+    ],
+    "start": 49,
+    "stop": 50
+  },
+  {
+    "insert": [
+      "    rounded_up(R,min(B*(1-paid)+max(0,h-B)*A,cap*A/a),'R')\n"
+    ],
+    "start": 52,
+    "stop": 53
+  },
+  {
+    "insert": [
+      "    parser.add_argument(\"--root\", type=Path, default=Path(__file__).resolve().parents[1])\n"
+    ],
+    "start": 59,
+    "stop": 60
+  },
+  {
+    "insert": [
+      "    assert 'cr : s.B*(1-paid) ≤ s.R ∨ s.M*A ≤ a*s.R' in config\n",
+      "    assert \"cr' : s.B*(1-paid)+(s.h-s.B)*A ≤ s.R ∨ s.M*A ≤ a*s.R\" in config\n"
+    ],
+    "start": 65,
+    "stop": 65
+  },
+  {
+    "insert": [
+      "        'g0 : β+η^2+2*η*a+eps*K*(K+1) ≤ 2*G ∨ U+a*η+eps*(K+x) ≤ G',\n"
+    ],
+    "start": 85,
+    "stop": 86
+  },
+  {
+    "insert": [
+      "        assert ''.join(line.split()) in ''.join(config.split()), line\n",
+      "    # Match all modified obligations up to whitespace. The two positive-list\n",
+      "    # tests and the two fee bounds must be separate in the actual Setup.\n",
+      "    obligations = {\n",
+      "        'l0':'OneTest C1 W single.M θ (1-γ-σ+η-single.D) (1-γ-σ) (σ-a*P) σ',\n",
+      "        'l1':'OneTest C1 W single.M θ (1-γ-(V+a*P)+η-single.D) (1-γ-(V+a*P)) V θ',\n",
+      "        'l1small':'OneTest C1 W single.M θ (1-γ-σ+η-single.D) (1-γ-σ) V (V+a*P)',\n",
+      "        'tpos':'0 < 1-2*(σ+γ)+2*η-two.D',\n",
+      "        'epos':'0 < E2',\n",
+      "        'elist':'E2 ≤ 1-2*σ-2*eps',\n",
+      "        'tlist':'E2 ≤ 1-a-σ-ξ-lam',\n",
+      "        'tfinal':'C2/E2 + (1-2*(σ+γ)+2*η-two.D)*g/(1-a-σ-ξ-lam)^2 < 1-2*(σ+γ)+2*η-two.D',\n",
+      "        'fpaid0':'Fpaid ≤ 1-a-2*lam',\n",
+      "        'fpaid1':'Fpaid ≤ 1-a-σ+θ-ξ-lam',\n",
+      "        'epaidp':'0 < Epaid',\n",
+      "        'epaid0':'Epaid ≤ 1-2*σ-2*eps',\n",
+      "        'epaid1':'Epaid ≤ Fpaid',\n",
+      "        'tpaid':'C2/Epaid+two.M*(σ-θ) + (1-2*(σ+γ)+2*η-two.D)*g/Fpaid^2 < 1-2*(σ+γ)+2*η-two.D',\n",
+      "    }\n",
+      "    setup=config.split('structure Setup where',1)[1].split('end CaseA',1)[0]\n",
+      "    for name,expected in obligations.items():\n",
+      "        actual=re.findall(rf'^  {name} : (.*(?:\\n    .*?)*)$',setup,re.M)\n",
+      "        assert len(actual)==1 and ''.join(actual[0].split())==''.join(expected.split()), (name,actual,expected)\n",
+      "    fields_expected=re.findall(r\"^  (\\w+'*) :\",setup,re.M)\n",
+      "    assert len(fields_expected)==len(set(fields_expected))\n"
+    ],
+    "start": 95,
+    "stop": 103
+  },
+  {
+    "insert": [
+      "    assert '(base : Spent P d 2 0.838)' in sel\n",
+      "    assert 'have h0 : Spent P d 2 0.838 := base' in sel\n",
+      "    inputs=args.root if (args.root/'cases.txt').is_file() else args.root/'cert'\n",
+      "    lines = (inputs/'cases.txt').read_text().splitlines()\n"
+    ],
+    "start": 105,
+    "stop": 106
+  },
+  {
+    "insert": [
+      "    lines = (inputs/'profiles.txt').read_text().splitlines()\n"
+    ],
+    "start": 108,
+    "stop": 109
+  },
+  {
+    "insert": [
+      "    initial=F(\"0.162\")\n",
+      "    spent=initial\n",
+      "    old_initial=F(\"0.16\")\n",
+      "    # Each retry resets to the initial two-row budget. The old initial\n",
+      "    # reserve cannot certify the first table's outside sum without a change.\n",
+      "    assert 1-old_initial>F(data[0].split()[2])\n",
+      "    assert {p.name for p in src.glob('Table*.lean')}=={f'Table{i}.lean' for i in range(1,len(data)+1)}\n",
+      "    ratios=defaultdict(list)\n",
+      "    old=defaultdict(list)\n",
+      "    positive=defaultdict(list)\n",
+      "    changed_g=0\n"
+    ],
+    "start": 115,
+    "stop": 116
+  },
+  {
+    "insert": [
+      "        spent=spent+(end-rank)*F(threshold) if op=='ordinary' else initial+(end-2)*F(threshold)\n"
+    ],
+    "start": 136,
+    "stop": 137
+  },
+  {
+    "insert": [
+      "        if op!='ordinary':\n",
+      "            assert f'base (m:={end})' in sel[step.end():].splitlines()[0], (i,'retry destination')\n"
+    ],
+    "start": 140,
+    "stop": 140
+  },
+  {
+    "insert": [
+      "            assert re.findall(r\"^  (\\w+'*) :=\",raw,re.M)==fields_expected, (key,'Setup field mismatch')\n"
+    ],
+    "start": 151,
+    "stop": 151
+  },
+  {
+    "insert": [
+      "            rounded_up(P,1/(1-w-pad),'P')\n",
+      "            rounded_up(eta,min((P-1)*A,(P-1)*(1-paid)/P),'eta')\n",
+      "            rounded_up(g,a*a+e,'g')\n",
+      "            rounded_up(xi,q/2+a*(P-1)+e,'xi')\n",
+      "            rounded_down(th,lam-xi-e,'theta')\n",
+      "            rounded_up(gam,e+(U+eta)/(2*s-e),'gamma')\n"
+    ],
+    "start": 177,
+    "stop": 177
+  },
+  {
+    "insert": [
+      "            oldG=(beta+eta**2+2*eta*a+e*K*(K+1))/2\n",
+      "            rowG=U+a*eta+e*(K+x)\n",
+      "            rounded_up(G,min(oldG,rowG),'G')\n",
+      "            assert G>0\n",
+      "            ratios['g0'].append((min(oldG,rowG)/G,i,num))\n",
+      "            old['g0'].append((oldG/G,i,num))\n",
+      "            changed_g+=int(G<oldG)\n"
+    ],
+    "start": 200,
+    "stop": 201
+  },
+  {
+    "insert": [
+      "                floor=U+(max(x,eta+a*(t.RQ(x)+j))**2+e*(t.T(x)**2-N))/2\n",
+      "                rounded_up(C,max(W,floor) if j==1 else floor,'C'+str(j))\n",
+      "            # Secondary ablation: propagate just the old G rule to W and C1,\n",
+      "            # preserving every free parameter and all other improved tests.\n",
+      "            oldW=ceil_grid(ceil_grid(oldG)+a**2*one.RQ(x)+e*one.Q(x))\n",
+      "            oldC=max(C1,oldW)\n",
+      "            oldG_worst=F(0)\n"
+    ],
+    "start": 204,
+    "stop": 205
+  },
+  {
+    "insert": [
+      "            zmax=V+a*P\n"
+    ],
+    "start": 213,
+    "stop": 213
+  },
+  {
+    "insert": [
+      "                ('h0',s,B-s,H-s,s,th), ('h1',B/2,B/2,H-B/2,B/2,th),\n",
+      "                ('h2',switch,switch,cut,switch,th), ('h3',1+hi,1+hi,cut,1+hi,th),\n",
+      "                ('h4',switch,switch,w,switch,switch),\n",
+      "                ('l0',s,B-s,s-a*P,B-s+eta,th), ('l1',th,B-zmax,V,B-zmax+eta,th),\n",
+      "                ('l1small',zmax,B-s,V,B-s+eta,th)]\n",
+      "            for label,z,E,f,d,deduction in endpoints:\n"
+    ],
+    "start": 214,
+    "stop": 219
+  },
+  {
+    "insert": [
+      "                zero=C1/E+one.M*(z-deduction)\n",
+      "                full=(C1-W)/E+W/f+one.M*(z-deduction)\n",
+      "                price=max(zero,full)\n"
+    ],
+    "start": 221,
+    "stop": 222
+  },
+  {
+    "insert": [
+      "                assert ratio<1, (key,label,ratio)\n",
+      "                ratios[label].append((ratio,i,num))\n",
+      "                if label.startswith('l'):\n",
+      "                    ratios[label+'.0'].append((zero/D,i,num))\n",
+      "                    ratios[label+'.W'].append((full/D,i,num))\n",
+      "                    if price>=D-eta:\n",
+      "                        light_needs_credit.append((i,num,label))\n",
+      "                        light_floor=max(light_floor,(price-D+eta)/eta)\n",
+      "                if label=='l1':\n",
+      "                    old['l1'].append(((price+one.M*(zmax-th))/D,i,num))\n",
+      "                old_price=(oldC-oldW)/E+oldW/min(E,f)+one.M*(z-deduction)\n",
+      "                oldG_worst=max(oldG_worst,old_price/D)\n",
+      "                ones.append((ratio,i,num,label))\n",
+      "            old['g0_propagated_single'].append((oldG_worst,i,num))\n"
+    ],
+    "start": 223,
+    "stop": 228
+  },
+  {
+    "insert": [
+      "            cap=1-2*s-2*e\n",
+      "            assert D>0 and 0<E<=min(f,cap)\n",
+      "            rounded_down(E,min(f,cap),'E2')\n",
+      "            Fp,Ep=params['Fpaid'],params['Epaid']\n",
+      "            f0,f1=1-a-2*lam,H-s+th-lam\n",
+      "            rounded_down(Fp,min(f0,f1),'Fpaid')\n",
+      "            rounded_down(Ep,min(cap,Fp),'Epaid')\n",
+      "            assert 0<Ep<=min(cap,Fp) and Fp<=min(f0,f1)\n",
+      "            positive['tpos'].append((D,i,num))\n",
+      "            positive['epos'].append((E,i,num))\n",
+      "            positive['epaidp'].append((Ep,i,num))\n",
+      "            for label,amount,limit in [('fpaid0',Fp,f0),('fpaid1',Fp,f1),\n",
+      "                                          ('epaid0',Ep,cap),('epaid1',Ep,Fp),\n",
+      "                                          ('elist',E,cap),('tlist',E,f)]:\n",
+      "                ratios[label].append((amount/limit,i,num))\n",
+      "            old['tfinal'].append(((C2/E+two.M*(s-th))/D+g/f**2,i,num))\n",
+      "            needs=False\n",
+      "            for label,price,safe in [('tfinal',C2/E,f),('tpaid',C2/Ep+two.M*(s-th),Fp)]:\n",
+      "                ratio=price/D+g/safe**2\n",
+      "                assert ratio<1, (key,label,ratio)\n",
+      "                ratios[label].append((ratio,i,num))\n",
+      "                if price>=(D-eta)*(1-g/safe**2):\n",
+      "                    needs=True\n",
+      "                    pair_floor=max(pair_floor,(price/(1-g/safe**2)-D+eta)/eta)\n",
+      "                pairs.append((ratio,i,num,label))\n",
+      "            if needs:\n"
+    ],
+    "start": 231,
+    "stop": 236
+  },
+  {
+    "insert": [],
+    "start": 237,
+    "stop": 239
+  },
+  {
+    "insert": [
+      "    print('pair',len(pairs),'maximum ratio',float(max(pairs)[0]),'case, band and endpoint',max(pairs)[1:])\n"
+    ],
+    "start": 253,
+    "stop": 254
+  },
+  {
+    "insert": [
+      "    print('initial reserve',initial,'outside',1-initial,'last rank',rank,'terminal outside',1-spent)\n",
+      "    print('old reserve',old_initial,'outside',1-old_initial,\n",
+      "          'first plan ineligible by',initial-old_initial)\n",
+      "    print('G strictly improved in',changed_g,'bands')\n",
+      "    for label,values in sorted(positive.items()):\n",
+      "        t,i,num=min(values)\n",
+      "        print('minimum positive',label,'band',f'{i}_{num}','exact',t,'approx',float(t))\n",
+      "    for label,values in sorted(ratios.items()):\n",
+      "        t,i,num=max(values)\n",
+      "        print('maximum ratio',label,'band',f'{i}_{num}','exact',t,'approx',float(t))\n",
+      "    failing=set()\n",
+      "    for label,values in sorted(old.items()):\n",
+      "        # G is a non-strict upper-bound requirement. The tests are strict.\n",
+      "        bad={(i,num) for t,i,num in values if (t>1 if label=='g0' else t>=1)}\n",
+      "        if label!='g0_propagated_single':\n",
+      "            failing.update(bad)\n",
+      "        t,i,num=max(values)\n",
+      "        print('old rule',label,'failed bands',len(bad),'failed plans',len({j for j,_ in bad}),\n",
+      "              'worst band',f'{i}_{num}','exact',t,'approx',float(t))\n",
+      "    print('union of g0, l1, tfinal failures',len(failing),'bands in',len({i for i,_ in failing}),'plans')\n",
+      "    print('PASS rational comparisons, rounding, coverage and selector')\n",
+      "\n"
+    ],
+    "start": 262,
+    "stop": 262
+  }
+]

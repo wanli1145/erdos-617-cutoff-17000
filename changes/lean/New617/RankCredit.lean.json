@@ -1,0 +1,17 @@
+[
+  {
+    "insert": [
+      "    (large : ∃ i ∈ P, ∃ j ∈ P, i ≠ j ∧ (1620:ℝ)/10000 < d i + d j) :\n",
+      "    Spent P d 2 0.838 := by\n"
+    ],
+    "start": 10,
+    "stop": 12
+  },
+  {
+    "insert": [
+      "lemma next_rank_credit (sz : 17000 ≤ P.card)\n"
+    ],
+    "start": 21,
+    "stop": 22
+  }
+]

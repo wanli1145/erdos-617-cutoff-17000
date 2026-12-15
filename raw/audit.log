@@ -1,0 +1,68 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+source scan 99 files
+import Result
+example : ∀ r : ℕ, 17000 ≤ r → ∀ {V : Type} [Fintype V] [DecidableEq V], Fintype.card V = r ^ 2 + 1 → ∀ (coloring : Sym2 V → Fin r), ∃ (S : Finset V) (k : Fin r), S.card = r + 1 ∧ ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring (Sym2.mk u v) ≠ k := Balanced17000.erdos_617_ge_17000
+example : ∀ r : ℕ, 99999 ≤ r → ∀ {V : Type} [Fintype V] [DecidableEq V], Fintype.card V = r ^ 2 + 1 → ∀ (coloring : Sym2 V → Fin r), ∃ (S : Finset V) (k : Fin r), S.card = r + 1 ∧ ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring (Sym2.mk u v) ≠ k := Balanced17000.initial_goal
+#check @Balanced17000.erdos_617_ge_17000
+#print axioms Balanced17000.erdos_617_ge_17000
+#check @Balanced17000.initial_goal
+#print axioms Balanced17000.initial_goal
+#check @Balanced17000.missing
+#print axioms Balanced17000.missing
+#check @Balanced17000.colors
+#print axioms Balanced17000.colors
+#check @Balanced17000.cutoff
+#print axioms Balanced17000.cutoff
+#check @PairTemplate.greatest_for_cutoff
+#print axioms PairTemplate.greatest_for_cutoff
+
+Balanced17000.erdos_617_ge_17000 : ∀ (r : ℕ),
+  17000 ≤ r →
+    ∀ {V : Type} [inst : Fintype V] [DecidableEq V],
+      Fintype.card V = r ^ 2 + 1 →
+        ∀ (coloring : Sym2 V → Fin r), ∃ S k, S.card = r + 1 ∧ ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring s(u, v) ≠ k
+'Balanced17000.erdos_617_ge_17000' depends on axioms: [propext, Classical.choice, Quot.sound]
+Balanced17000.initial_goal : ∀ (r : ℕ),
+  99999 ≤ r →
+    ∀ {V : Type} [inst : Fintype V] [DecidableEq V],
+      Fintype.card V = r ^ 2 + 1 →
+        ∀ (coloring : Sym2 V → Fin r), ∃ S k, S.card = r + 1 ∧ ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring s(u, v) ≠ k
+'Balanced17000.initial_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Balanced17000.missing : ∀ {V : Type u_1} [inst : Fintype V] {r : ℕ},
+  17000 ≤ r →
+    Fintype.card V = r ^ 2 + 1 →
+      ∀ (c : { e // ¬e.IsDiag } → Fin r), ∃ S j, S.card = r + 1 ∧ ∀ x ∈ S, ∀ y ∈ S, ∀ (h : x ≠ y), c ⟨s(x, y), ⋯⟩ ≠ j
+'Balanced17000.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Balanced17000.colors : ∀ (r : ℕ),
+  17000 ≤ r →
+    ∀ (c : { p // p.1 < p.2 } → Fin r),
+      ∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1
+'Balanced17000.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Balanced17000.cutoff : ∃ R,
+  IsLeast
+      {m |
+        3 ≤ m ∧
+          ∀ (r : ℕ),
+            m ≤ r →
+              ∀ (c : { p // p.1 < p.2 } → Fin r),
+                ∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1}
+      R ∧
+    R ≤ 17000
+'Balanced17000.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PairTemplate.greatest_for_cutoff : ∀ (R : ℕ),
+  10000 ≤ R →
+    R ≤ 20000 →
+      IsGreatest {P | PairTemplate.Covers P (100000000 / R + 1)} (1553 + (130321 - (100000000 / R + 1)) / 1554)
+'PairTemplate.greatest_for_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS target and axiom checks
+solution.ndjson bytes 545885666 sha256 a1585622f9902cbfc1b709db712fd1e03e0dfe99770defad533cb611ae2a3c37
+run leanchecker --from-export solution.ndjson
+Lean default kernel accepts the solution
+PASS leanchecker
+run leanchecker-paranoid --from-export solution.ndjson
+Lean default kernel accepts the solution
+PASS leanchecker-paranoid
+run lean4lean --import solution.ndjson
+checked 54194 declarations
+PASS lean4lean

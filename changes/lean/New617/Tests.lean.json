@@ -1,0 +1,73 @@
+[
+  {
+    "insert": [
+      "/-- With no large heavy contact we keep the full charge but the list bound\n",
+      "does not deteriorate as the prescribed vertex's own deficit increases. -/\n",
+      "lemma lightSmall {z : ℝ} (lo : u.σ ≤ z) (hi : z ≤ u.V+u.a*u.P) :\n",
+      "    singleOK u (1-u.γ-u.σ+u.η-u.single.D) (1-u.γ-u.σ) (z-u.a*u.P) z :=\n",
+      "  betweenTests lo hi u.hiPt u.l0 u.l1small (by ring) (by ring) (by ring)\n",
+      "\n",
+      "/-- Shift the affine fee to the right during interpolation. Each unit of\n",
+      "credit retained by light rows adds one unit to the heavy list lower bound. -/\n",
+      "lemma lightPaid {z L : ℝ} (lo : u.σ ≤ z) (hi : z ≤ u.V+u.a*u.P) (ln : 0 ≤ L) :\n",
+      "    singleOK u (1-u.γ-(z-L)+u.η-u.single.D) (1-u.γ-(z-L)) (z-u.a*u.P) (L+u.θ) := by\n",
+      "  let D := fun t => 1-u.γ-t+u.η-u.single.D+u.single.M*(t-u.θ)\n",
+      "  have hθ : u.θ ≤ u.σ := by\n",
+      "    linarith only [u.θl,u.θs,show 0 < eps by norm_num [eps]]\n",
+      "  have a : singleOK u (D u.σ) (1-u.γ-u.σ) (u.σ-u.a*u.P) u.σ := by\n",
+      "    obtain ⟨d,e,f,p,q⟩ := u.l0\n",
+      "    have c := mul_nonneg u.fs.mp.le (sub_nonneg.mpr hθ)\n",
+      "    exact ⟨add_pos_of_pos_of_nonneg d c,e,f,p.trans_le (le_add_of_nonneg_right c),\n",
+      "      q.trans_le (le_add_of_nonneg_right c)⟩\n",
+      "  have b : singleOK u (D (u.V+u.a*u.P)) (1-u.γ-(u.V+u.a*u.P)) u.V (u.V+u.a*u.P) := by\n",
+      "    obtain ⟨d,e,f,p,q⟩ := u.l1\n",
+      "    have c := mul_nonneg u.fs.mp.le (sub_nonneg.mpr (hθ.trans u.hiPt.le))\n",
+      "    simp only [sub_self,mul_zero,add_zero] at p q\n",
+      "    exact ⟨add_pos_of_pos_of_nonneg d c,e,f,add_lt_add_left p _,add_lt_add_left q _⟩\n",
+      "  have v : singleOK u (D z) (1-u.γ-z) (z-u.a*u.P) z :=\n",
+      "    betweenTests lo hi u.hiPt a b (by unfold D; ring) (by ring) (by ring)\n",
+      "  obtain ⟨_,e,f,p,q⟩ := v\n",
+      "  have m : u.single.M ≤ 1 := by simpa using u.fs.cap\n",
+      "  have c := mul_le_mul_of_nonneg_right m ln\n",
+      "  have g : 1-u.γ-z ≤ 1-u.γ-(z-L) := by linarith only [ln]\n",
+      "  have d := u.l1.1\n",
+      "  unfold D at p q\n",
+      "  exact ⟨by linarith only [d,hi,ln],e.trans_le g,f,\n",
+      "    by linarith only [p,c,div_le_div_of_nonneg_left (u.Wp.trans u.Wle) e g],\n",
+      "    by linarith only [q,c,div_le_div_of_nonneg_left (sub_nonneg.mpr u.Wle) e g]⟩\n"
+    ],
+    "start": 85,
+    "stop": 88
+  },
+  {
+    "insert": [
+      "lemma Need.twoPoint (n : s.Need I R K 2 z (1-2*(u.σ+u.γ)+2*u.η-u.two.D)\n",
+      "    E f (u.two.D-F.debt)) (ep : 0 < E) (ef : E ≤ f)\n",
+      "    (test : u.C2/E+u.two.M*(z-u.θ) +\n",
+      "      (1-2*(u.σ+u.γ)+2*u.η-u.two.D)*u.g/f^2 < 1-2*(u.σ+u.γ)+2*u.η-u.two.D) : False := by\n"
+    ],
+    "start": 108,
+    "stop": 111
+  },
+  {
+    "insert": [
+      "    (by simp [u.v2]) (by decide) (by simpa using u.t1) u.t0 u.tpos ep (ep.trans_le ef) ?_\n"
+    ],
+    "start": 112,
+    "stop": 113
+  },
+  {
+    "insert": [
+      "  have h := div_le_div_of_nonneg_left nn ep ef\n"
+    ],
+    "start": 114,
+    "stop": 115
+  },
+  {
+    "insert": [
+      "  linarith only [test,h]\n"
+    ],
+    "start": 118,
+    "stop": 119
+  }
+]

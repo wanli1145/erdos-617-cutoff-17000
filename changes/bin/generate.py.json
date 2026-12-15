@@ -1,0 +1,68 @@
+[
+  {
+    "insert": [
+      "e, L = F(1,17000), F(\"6.0157\")\n"
+    ],
+    "start": 20,
+    "stop": 21
+  },
+  {
+    "insert": [
+      "        R=up(min(B*(1-paid)+max(0,h-B)*A,M*A/a))\n"
+    ],
+    "start": 60,
+    "stop": 61
+  },
+  {
+    "insert": [
+      "    G=up(min((beta+eta*eta+2*eta*a+e*K*(K+1))/2,U+a*eta+e*(K+x)))\n",
+      "    Fpaid=-up(-min(1-a-2*lam,1-a-s+theta-xi-lam))\n",
+      "    Epaid=-up(-min(1-2*s-2*e,Fpaid))\n"
+    ],
+    "start": 81,
+    "stop": 82
+  },
+  {
+    "insert": [
+      "    return [n,A,a,m,w,s,V,lam,q,x,K,p,p0,drift,P,eta,g,xi,theta,gamma,U,beta,pl,mi,G,W,coarse,Ub,base,single,two,C1,C2,cut,paid,K,E2,Epaid,Fpaid,rawU,factor,extra]\n"
+    ],
+    "start": 87,
+    "stop": 88
+  },
+  {
+    "insert": [
+      "            elif field in ['h0','h1','h2','h3','h4','l0','l1','l1small']:\n"
+    ],
+    "start": 100,
+    "stop": 101
+  },
+  {
+    "insert": [
+      "    (sz : 17000 ≤ P.card) (nn : ∀ i ∈ P, 0 ≤ d i) (base : Spent P d 2 0.838) :\n"
+    ],
+    "start": 169,
+    "stop": 170
+  },
+  {
+    "insert": [
+      "  have h0 : Spent P d 2 0.838 := base\n"
+    ],
+    "start": 172,
+    "stop": 173
+  },
+  {
+    "insert": [
+      "    A=F(\"0.838\")\n"
+    ],
+    "start": 174,
+    "stop": 175
+  },
+  {
+    "insert": [
+      "            literal_term=f'0.838-((({new_rank}:ℕ):ℝ)-(2:ℕ))*{literal(a)}'\n",
+      "            B=F(\"0.838\")-(new_rank-2)*a\n"
+    ],
+    "start": 191,
+    "stop": 193
+  }
+]

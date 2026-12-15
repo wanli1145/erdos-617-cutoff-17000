@@ -1,0 +1,9 @@
+{
+  "title": "Erdős 617, uniform cutoff 17000",
+  "question": "Prove the precise uniform restriction below for arbitrary finite vertex types. Values on diagonal pairs do not matter.",
+  "target": "∀ r : ℕ, 17000 ≤ r → ∀ {V : Type} [Fintype V] [DecidableEq V], Fintype.card V = r ^ 2 + 1 → ∀ (coloring : Sym2 V → Fin r), ∃ (S : Finset V) (k : Fin r), S.card = r + 1 ∧ ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring (Sym2.mk u v) ≠ k",
+  "givens": [],
+  "keywords": "Erdos 617 balanced coloring C101a",
+  "original_question": "For all r ≥ 3, any r-colouring of K_(r^2+1) has an (r+1)-set missing a colour.",
+  "remaining_gap": "The fixed target leaves 3 ≤ r < 17000. Do not infer minimality. The 20000 record in PR 819 is the comparison baseline."
+}

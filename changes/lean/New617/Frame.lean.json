@@ -1,0 +1,9 @@
+[
+  {
+    "insert": [
+      "theorem frame (hr : 17000 ≤ r) (hn : Fintype.card V = r^2+1)\n"
+    ],
+    "start": 52,
+    "stop": 53
+  }
+]

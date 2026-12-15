@@ -1,0 +1,9 @@
+[
+  {
+    "insert": [
+      "      linarith only [mul_le_mul_of_nonneg_left (F.deficitLoads fit lo nn) hp.le])\n"
+    ],
+    "start": 59,
+    "stop": 60
+  }
+]

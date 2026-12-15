@@ -1,0 +1,16 @@
+[
+  {
+    "insert": [
+      "  ncap : N ≤ 17000\n"
+    ],
+    "start": 21,
+    "stop": 22
+  },
+  {
+    "insert": [
+      "lemma next_rank {P : Finset V} {d : V → ℝ} (sz : 17000 ≤ P.card)\n"
+    ],
+    "start": 33,
+    "stop": 34
+  }
+]

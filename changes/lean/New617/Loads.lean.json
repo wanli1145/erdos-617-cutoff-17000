@@ -1,0 +1,39 @@
+[
+  {
+    "insert": [
+      "lemma deficitLoads {x : ℝ} (h : F.d ≤ x) (nn : 0 ≤ x) :\n"
+    ],
+    "start": 154,
+    "stop": 155
+  },
+  {
+    "insert": [
+      "  -- A uniform load cap acts on the entire deficit budget once.\n",
+      "  by_cases capped : s.M*u.A ≤ u.a*s.R\n",
+      "  · have each (i) (hi : i ∈ F.L) : F.load s i * F.a i ≤ s.M * F.a i :=\n",
+      "      mul_le_mul_of_nonneg_right (F.load_bounds fit hi).2 (F.a0 hi)\n",
+      "    have t := sum_le_sum each\n",
+      "    rw [← mul_sum] at t\n",
+      "    have d : (∑ i ∈ F.L, F.a i) ≤ u.A := F.deficit\n",
+      "    have e : s.R ≤ s.RQ x := le_add_of_nonneg_right (mul_nonneg fit.Bp nn)\n",
+      "    exact t.trans ((mul_le_mul_of_nonneg_left d fit.mp.le).trans\n",
+      "      (capped.trans (mul_le_mul_of_nonneg_left e u.ap.le)))\n"
+    ],
+    "start": 156,
+    "stop": 156
+  },
+  {
+    "insert": [
+      "  · linarith only [bx,fit.cr.resolve_right capped,mul_le_mul_of_nonneg_right p\n"
+    ],
+    "start": 184,
+    "stop": 185
+  },
+  {
+    "insert": [
+      "  linarith only [bx,fit.cr'.resolve_right capped,mul_le_mul_of_nonneg_left (show D ≤ u.A from F.deficit) (sub_nonneg.mpr p)]\n"
+    ],
+    "start": 186,
+    "stop": 187
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "insert": [
+      "lemma tiny (hr : 17000 ≤ r) (rate : M.ρ*r=1) : M.ρ ≤ 1/17000 := by\n",
+      "  have cmp : (17000:ℝ) ≤ r := by exact_mod_cast hr\n"
+    ],
+    "start": 59,
+    "stop": 61
+  }
+]

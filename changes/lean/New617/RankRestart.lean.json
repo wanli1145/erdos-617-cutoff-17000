@@ -1,0 +1,16 @@
+[
+  {
+    "insert": [
+      "lemma next_rank_restart (sz : 17000 ≤ P.card)\n"
+    ],
+    "start": 49,
+    "stop": 50
+  },
+  {
+    "insert": [
+      "lemma next_rank_retry (sz : 17000 ≤ P.card)\n"
+    ],
+    "start": 66,
+    "stop": 67
+  }
+]

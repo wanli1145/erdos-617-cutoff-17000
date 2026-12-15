@@ -1,0 +1,101 @@
+[
+  {
+    "insert": [
+      "namespace CaseA.Model\n",
+      "variable {V ι : Type*} (M : Model V) {Y C : Finset V} {J : Finset ι} {H : ι → Finset V}\n",
+      "\n",
+      "/-- Sum the hereditary two-row bound, retaining the sign of the size error\n",
+      "of each part. The clique is charged only once per part. -/\n",
+      "lemma rowTouch (floor : M.Hereditary) (p : Rows Y J H)\n",
+      "    (dis : Disjoint C Y) (clq : M.G.IsClique (C : Set V)) :\n",
+      "    M.cross C Y ≤ (∑ j ∈ J, M.W (H j))/2 -\n",
+      "      (1-M.mass C)*(M.mass Y-J.card) +\n",
+      "      M.ρ*(M.mass Y-(J.card:ℝ)*(1-M.mass C)) := by\n",
+      "  have each (j) (hj : j ∈ J) :\n",
+      "      M.cross C (H j) ≤ M.W (H j)/2 -\n",
+      "        (1-M.mass C)*(M.mass (H j)-1) + M.ρ*(M.mass (H j)-(1-M.mass C)) := by\n",
+      "    have sub : H j ⊆ Y := by rw [← p.cover]; exact subset_biUnion_of_mem H hj\n",
+      "    have sep := (dis.mono_right sub).symm\n",
+      "    have h := floor (H j ∪ C)\n",
+      "    rw [M.mass_add sep] at h\n",
+      "    have e := M.union_phi sep\n",
+      "    rw [phi, phi, phi, M.mass_add sep] at e\n",
+      "    have a := M.clique_W clq\n",
+      "    unfold W at h a ⊢\n",
+      "    rw [M.mass_add sep] at h\n",
+      "    linarith only [e,a,h]\n",
+      "  have total : ∑ j ∈ J, M.mass (H j) = M.mass Y := by\n",
+      "    rw [← M.mass_sum p.sep,p.cover]\n",
+      "  have tm : ∑ j ∈ J, M.cross C (H j) = M.cross C Y := by\n",
+      "    simp only [← M.cross_deg,← mul_sum,← sum_biUnion p.sep,p.cover]\n",
+      "  have b := sum_le_sum each\n",
+      "  rw [tm,sum_add_distrib,sum_sub_distrib,← sum_div,← mul_sum,← mul_sum,\n",
+      "    sum_sub_distrib,sum_sub_distrib,total,sum_const,sum_const,nsmul_eq_mul,nsmul_eq_mul,mul_one] at b\n",
+      "  exact b\n",
+      "\n",
+      "namespace Frame.State\n",
+      "variable [Fintype V] {M : Model V} {r : ℕ} {u : Setup} {F : M.Frame u r} (s : F.State)\n",
+      "include s in\n",
+      "lemma giRows {i} (hi : i ∈ F.L) :\n",
+      "    M.cross (F.C i) F.Y ≤ u.U + u.a*u.η + eps*(u.K+u.x) := by\n",
+      "  have e := M.rowTouch F.floor.base s.rows ((F.out i hi).mono_left (F.inc i hi)) (F.clq i hi)\n",
+      "  rw [s.card] at e\n",
+      "  have nn : 0 ≤ 1-M.mass (F.C i) := F.a0 hi\n",
+      "  have up : 1-M.mass (F.C i) ≤ u.a := F.a1 hi\n",
+      "  have h : M.mass F.Y ≤ u.K + u.x := by\n",
+      "    have b := s.dx\n",
+      "    unfold Frame.d at b\n",
+      "    linarith only [F.high, b]\n",
+      "  have et := mul_le_mul_of_nonneg_left F.lo nn\n",
+      "  have c := mul_le_mul_of_nonneg_right up u.ep.le\n",
+      "  have z := mul_nonneg M.pos.le (mul_nonneg (Nat.cast_nonneg F.k : (0:ℝ) ≤ F.k) nn)\n",
+      "  have q := mul_le_mul_of_nonneg_right F.hρ (M.mass_nn F.Y)\n",
+      "  have t := mul_le_mul_of_nonneg_left h (M.pos.le.trans F.hρ)\n",
+      "  linarith only [e,et,c,z,q,t,s.cost]\n",
+      "end Frame.State\n",
+      "end CaseA.Model\n",
+      "\n"
+    ],
+    "start": 7,
+    "stop": 7
+  },
+  {
+    "insert": [
+      "For a positive excess, either tangent cancels the error from its mass.\n",
+      "Alternatively, sum the hereditary bound over the heavy partition. -/\n"
+    ],
+    "start": 13,
+    "stop": 14
+  },
+  {
+    "insert": [
+      "    (g0 : u.β+u.η^2+2*u.η*u.a+eps*u.K*(u.K+1) ≤ 2*u.G ∨\n",
+      "      u.U+u.a*u.η+eps*(u.K+u.x) ≤ u.G)\n"
+    ],
+    "start": 15,
+    "stop": 16
+  },
+  {
+    "insert": [
+      "  rcases g0 with g0 | rows\n",
+      "  case inr => exact (s.giRows hi).trans rows\n"
+    ],
+    "start": 18,
+    "stop": 18
+  },
+  {
+    "insert": [
+      "    (g0 : u.β+u.η^2+2*u.η*u.a+eps*u.K*(u.K+1) ≤ 2*u.G ∨\n",
+      "      u.U+u.a*u.η+eps*(u.K+u.x) ≤ u.G)\n"
+    ],
+    "start": 80,
+    "stop": 81
+  },
+  {
+    "insert": [
+      "    (F.deficitLoads u.fs s.dx u.xp.le)\n"
+    ],
+    "start": 97,
+    "stop": 98
+  }
+]
