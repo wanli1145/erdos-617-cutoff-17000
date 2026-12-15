@@ -1,5 +1,7 @@
 # A uniform cutoff of 17,000 for Erdős #617
 
+**Update, 15 December 2026.** See the [12,500 proof and reproducible certificate](cutoff-12500/README.md), combining the 15,500 and 13,500 advances. The 17,000 proof below remains available at its [original commit](https://github.com/wanli1145/erdos-617-cutoff-17000/tree/a25bdef7621d8f5017abedc499c74dc741a4c023).
+
 **wanli1145 · 15 December 2026 · Partial result, independent review welcome**
 
 For each integer $r \ge 17{,}000$, every colouring of the unordered edges of $K_{r^2+1}$ with $r$ available colours admits a set of exactly $r+1$ vertices whose edges omit a colour. The colouring need not be surjective. This proves $R \le 17{,}000$ in [101a](https://teorth.github.io/optimizationproblems/constants/101a.html). The [Erdős–Gyárfás conjecture](https://www.renyi.hu/~gyarfas/Cikkek/92_splitandbalanced.pdf#page=2) asks for $R=3$, which remains beyond this result.

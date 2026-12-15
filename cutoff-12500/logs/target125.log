@@ -1,0 +1,15 @@
+matches retrieved FC headers df4e5f401ab69fdb45d2926e9a4eba9e95172c9604fb55b10aa79ac0d448b732
+import Result
+namespace OriginalTypeCheck
+theorem erdos_617 (r : ℕ) (hr : r ≥ 12500) {V : Type} [Fintype V] [DecidableEq V]
+    (hV : Fintype.card V = r^2 + 1) (coloring : Sym2 V → Fin r) :
+    ∃ (S : Finset V) (k : Fin r),
+      S.card = r + 1 ∧
+      ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring s(u, v) ≠ k := by
+  exact Balanced12500.erdos_617_ge_12500 r hr hV coloring
+#print axioms erdos_617
+end OriginalTypeCheck
+
+'OriginalTypeCheck.erdos_617' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS exact upstream header with 3 replaced by 12500

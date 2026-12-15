@@ -1,0 +1,65 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+source scan 92 files
+import Result
+example : ∀ r : ℕ, 12500 ≤ r → ∀ {V : Type} [Fintype V] [DecidableEq V], Fintype.card V = r ^ 2 + 1 → ∀ (coloring : Sym2 V → Fin r), ∃ (S : Finset V) (k : Fin r), S.card = r + 1 ∧ ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring (Sym2.mk u v) ≠ k := Balanced12500.erdos_617_ge_12500
+#check @Balanced12500.erdos_617_ge_12500
+#print axioms Balanced12500.erdos_617_ge_12500
+#check @Balanced12500.missing
+#print axioms Balanced12500.missing
+#check @Balanced12500.colors
+#print axioms Balanced12500.colors
+#check @Balanced12500.cutoff
+#print axioms Balanced12500.cutoff
+#check @CaseA.Model.deficit_fifth
+#print axioms CaseA.Model.deficit_fifth
+#check @CaseA.seed_exists
+#print axioms CaseA.seed_exists
+
+Balanced12500.erdos_617_ge_12500 : ∀ (r : ℕ),
+  12500 ≤ r →
+    ∀ {V : Type} [inst : Fintype V] [DecidableEq V],
+      Fintype.card V = r ^ 2 + 1 →
+        ∀ (coloring : Sym2 V → Fin r), ∃ S k, S.card = r + 1 ∧ ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring s(u, v) ≠ k
+'Balanced12500.erdos_617_ge_12500' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Balanced12500.missing : ∀ {V : Type u_1} [inst : Fintype V] {r : ℕ},
+  12500 ≤ r →
+    Fintype.card V = r ^ 2 + 1 →
+      ∀ (c : { e // ¬e.IsDiag } → Fin r), ∃ S j, S.card = r + 1 ∧ ∀ x ∈ S, ∀ y ∈ S, ∀ (h : x ≠ y), c ⟨s(x, y), ⋯⟩ ≠ j
+'Balanced12500.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Balanced12500.colors : ∀ (r : ℕ),
+  12500 ≤ r →
+    ∀ (c : { p // p.1 < p.2 } → Fin r),
+      ∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1
+'Balanced12500.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Balanced12500.cutoff : ∃ R,
+  IsLeast
+      {m |
+        3 ≤ m ∧
+          ∀ (r : ℕ),
+            m ≤ r →
+              ∀ (c : { p // p.1 < p.2 } → Fin r),
+                ∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1}
+      R ∧
+    R ≤ 12500
+'Balanced12500.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CaseA.Model.deficit_fifth : ∀ {V : Type u_1} [inst : Fintype V] (M : CaseA.Model V) {r : ℕ} {P : Finset V},
+  10000 ≤ r →
+    Fintype.card V = r ^ 2 + 1 →
+      M.ρ * ↑r = 1 →
+        M.Floors r →
+          Davis617.Pivots M.G P r →
+            ∃ i ∈ P,
+              ∃ j ∈ P, i ≠ j ∧ 1 / 5 < 1 - M.mass (Davis617.singles M.G P i) + (1 - M.mass (Davis617.singles M.G P j))
+'CaseA.Model.deficit_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CaseA.seed_exists : ∀ {V : Type u_1} (P : Finset V) (d : V → ℝ),
+  12500 ≤ P.card → (∀ i ∈ P, 0 ≤ d i) → CaseA.Spent P d 2 0.8 → ∃ c T, CaseA.Seed c P T d
+'CaseA.seed_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS target and axiom checks
+solution.ndjson bytes 484193092 sha256 e4fd6e746424e892f3aa2535bb88cbd0b5699355a5a8ad23f5f8c6333b237182
+run leanchecker --from-export solution.ndjson
+Lean default kernel accepts the solution
+PASS leanchecker
+run leanchecker-paranoid --from-export solution.ndjson
+Lean default kernel accepts the solution
+PASS leanchecker-paranoid

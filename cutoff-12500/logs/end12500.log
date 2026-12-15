@@ -1,0 +1,231 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+Cli 50810f72af7618bee62fe9800dc26e806c188703
+start Cutoff298/Residual
+start Cutoff298/Erdos617
+exit 0 Cutoff298/Residual 3.37s
+exit 0 Cutoff298/Erdos617 4.81s
+start Cutoff298/Pivot
+start Cutoff298/EdgeMap
+exit 0 Cutoff298/EdgeMap 4.37s
+exit 0 Cutoff298/Pivot 5.57s
+start Cutoff298/Supports
+exit 0 Cutoff298/Supports 6.01s
+start Cutoff298/CaseACost
+exit 0 Cutoff298/CaseACost 5.19s
+start Cutoff298/CaseAMark
+start Cutoff298/CaseAChoice
+exit 0 Cutoff298/CaseAMark 4.93s
+start Cutoff298/CaseAPartition
+exit 0 Cutoff298/CaseAChoice 5.35s
+start Cutoff298/CaseATuran
+exit 0 Cutoff298/CaseATuran 5.28s
+start Cutoff298/CaseACharge
+exit 0 Cutoff298/CaseAPartition 7.09s
+start Cutoff298/CaseAParts
+exit 0 Cutoff298/CaseACharge 5.11s
+start Cutoff298/FinishSum
+exit 0 Cutoff298/CaseAParts 5.35s
+start Cutoff298/CaseAReinsert
+exit 0 Cutoff298/FinishSum 4.99s
+start New617/DeficitGap
+exit 0 Cutoff298/CaseAReinsert 5.71s
+start Cutoff298/CaseAContact
+exit 0 New617/DeficitGap 5.53s
+start New617/DeficitAssign
+exit 0 Cutoff298/CaseAContact 5.29s
+start Cutoff298/CaseAConflict
+exit 0 New617/DeficitAssign 5.62s
+start Cutoff298/CaseAArrive
+exit 0 Cutoff298/CaseAConflict 5.47s
+start New617/DeficitBalance
+exit 0 Cutoff298/CaseAArrive 5.42s
+start Cutoff298/CaseAMass
+exit 0 New617/DeficitBalance 5.65s
+start New617/DeficitLinear
+exit 0 Cutoff298/CaseAMass 5.49s
+start Cutoff298/CaseAMove
+exit 0 New617/DeficitLinear 6.67s
+exit 0 Cutoff298/CaseAMove 4.70s
+start Cutoff298/CaseAWitness
+start Cutoff298/Cross
+exit 0 Cutoff298/CaseAWitness 3.70s
+start Cutoff298/CaseADouble
+exit 0 Cutoff298/Cross 3.78s
+exit 0 Cutoff298/CaseADouble 3.55s
+start Cutoff298/CaseABlocking
+exit 0 Cutoff298/CaseABlocking 3.51s
+start New617/Choice
+start New617/Config
+exit 0 New617/Choice 3.97s
+start New617/Weighted
+exit 0 New617/Config 5.42s
+start New617/Sparse
+exit 0 New617/Weighted 4.13s
+start New617/Rank
+exit 0 New617/Sparse 3.75s
+start Cutoff298/Fill
+exit 0 New617/Rank 3.80s
+start Cutoff298/Pool
+exit 0 Cutoff298/Fill 4.16s
+start New617/Flow
+exit 0 Cutoff298/Pool 3.76s
+start New617/Frame
+exit 0 New617/Flow 3.77s
+start New617/Deficit
+exit 0 New617/Frame 4.24s
+start New617/Loads
+'CaseA.Model.deficit_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaseA.Model.deficit_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 New617/Deficit 3.72s
+start New617/Fifth
+exit 0 New617/Loads 4.35s
+start New617/Route
+'CaseA.Model.deficit_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 New617/Fifth 6.01s
+start New617/Table3
+exit 0 New617/Route 3.82s
+start New617/Algebra
+exit 0 New617/Algebra 3.96s
+start New617/Pivots
+exit 0 New617/Pivots 3.89s
+start New617/Penalty
+exit 0 New617/Penalty 3.90s
+start New617/Energy
+exit 0 New617/Energy 3.91s
+start New617/Base
+exit 0 New617/Base 5.72s
+start Cutoff298/Credits
+exit 0 New617/Table3 24.12s
+start New617/Table5
+exit 0 Cutoff298/Credits 4.17s
+start New617/Arrival
+exit 0 New617/Arrival 5.44s
+start Cutoff298/Block
+exit 0 Cutoff298/Block 3.91s
+start New617/Special
+exit 0 New617/Special 4.51s
+start New617/Fee
+exit 0 New617/Fee 4.27s
+start New617/Sampling
+exit 0 New617/Sampling 4.42s
+start New617/Extension
+exit 0 New617/Table5 27.61s
+start New617/Table13
+exit 0 New617/Extension 4.46s
+start New617/Aggregate
+exit 0 New617/Aggregate 4.43s
+start New617/Concentration
+exit 0 New617/Concentration 3.87s
+start New617/Excess
+exit 0 New617/Excess 4.61s
+start New617/Charge
+exit 0 New617/Charge 5.13s
+start New617/Shrink
+exit 0 New617/Table13 28.05s
+start New617/Table9
+exit 0 New617/Shrink 11.34s
+start New617/Refined
+exit 0 New617/Refined 4.82s
+start New617/Table22
+exit 0 New617/Table9 26.30s
+start New617/Table2
+exit 0 New617/Table22 37.63s
+start New617/Table8
+exit 0 New617/Table2 49.84s
+start New617/Table20
+exit 0 New617/Table8 66.38s
+start New617/Table17
+exit 0 New617/Table20 57.27s
+start New617/Table18
+exit 0 New617/Table17 33.03s
+start New617/Table23
+exit 0 New617/Table18 26.35s
+start New617/Table7
+exit 0 New617/Table23 19.70s
+start New617/Table6
+exit 0 New617/Table7 26.37s
+start New617/Table15
+exit 0 New617/Table6 29.52s
+start New617/Table16
+exit 0 New617/Table15 25.04s
+start New617/RankRestart
+exit 0 New617/RankRestart 3.90s
+start New617/RankCredit
+'CaseA.spent_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaseA.next_rank_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 New617/RankCredit 3.88s
+start New617/Table12
+exit 0 New617/Table16 26.76s
+start New617/Table11
+exit 0 New617/Table12 28.63s
+start New617/Table10
+exit 0 New617/Table11 26.63s
+start New617/Table1
+exit 0 New617/Table10 27.13s
+start New617/Table21
+exit 0 New617/Table1 26.87s
+start New617/Table19
+exit 0 New617/Table19 25.40s
+start New617/Table4
+exit 0 New617/Table21 27.66s
+start New617/Table14
+exit 0 New617/Table4 23.67s
+start New617/Sharp
+exit 0 New617/Table14 24.12s
+start New617/Selector
+exit 0 New617/Sharp 4.11s
+start New617/Extend
+exit 0 New617/Selector 4.21s
+start New617/Close
+exit 0 New617/Extend 4.29s
+start New617/Tests
+exit 0 New617/Close 3.94s
+exit 0 New617/Tests 4.35s
+start New617/Single
+exit 0 New617/Single 4.10s
+start New617/Pair
+exit 0 New617/Pair 4.04s
+start Bound
+'Balanced12500.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced12500.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced12500.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 Bound 3.38s
+start Result
+Balanced12500.erdos_617_ge_12500 : ∀ (r : ℕ),
+  12500 ≤ r →
+    ∀ {V : Type} [inst : Fintype V] [DecidableEq V],
+      Fintype.card V = r ^ 2 + 1 →
+        ∀ (coloring : Sym2 V → Fin r), ∃ S k, S.card = r + 1 ∧ ∀ u ∈ S, ∀ v ∈ S, u ≠ v → coloring s(u, v) ≠ k
+@Balanced12500.missing : ∀ {V : Type u_1} [inst : Fintype V] {r : ℕ},
+  12500 ≤ r →
+    Fintype.card V = r ^ 2 + 1 →
+      ∀ (c : { e // ¬e.IsDiag } → Fin r), ∃ S j, S.card = r + 1 ∧ ∀ x ∈ S, ∀ y ∈ S, ∀ (h : x ≠ y), c ⟨s(x, y), ⋯⟩ ≠ j
+Balanced12500.colors : ∀ (r : ℕ),
+  12500 ≤ r →
+    ∀ (c : { p // p.1 < p.2 } → Fin r),
+      ∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1
+Balanced12500.cutoff : ∃ R,
+  IsLeast
+      {m |
+        3 ≤ m ∧
+          ∀ (r : ℕ),
+            m ≤ r →
+              ∀ (c : { p // p.1 < p.2 } → Fin r),
+                ∃ S, S.card = r + 1 ∧ {j | ∃ x ∈ S, ∃ y ∈ S, ∃ (h : x < y), c ⟨(x, y), h⟩ = j}.card ≤ r - 1}
+      R ∧
+    R ≤ 12500
+'Balanced12500.erdos_617_ge_12500' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced12500.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced12500.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced12500.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 Result 3.58s
+PASS ['Result'] 92 modules

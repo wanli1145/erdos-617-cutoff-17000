@@ -1,0 +1,13 @@
+digest e4fd6e746424e892f3aa2535bb88cbd0b5699355a5a8ad23f5f8c6333b237182
+axiom declarations ['propext', 'Quot.sound', 'Classical.choice']
+theorem Balanced12500.colors
+theorem Balanced12500.cutoff
+theorem Balanced12500.erdos_617_ge_12500
+theorem Balanced12500.missing
+theorem CaseA.Model.Frame.State.jointLight
+theorem CaseA.Model.Frame.simultaneousMoment
+theorem CaseA.Model.Frame.state
+theorem CaseA.Model.deficit_fifth
+theorem CaseA.next_rank_credit
+theorem CaseA.seed_exists
+PASS export contains all four interfaces, selected proof steps and exactly the three permitted axioms
